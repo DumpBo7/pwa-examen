@@ -53,26 +53,6 @@ sw.js             Service Worker: caché del app shell y estrategias offline
 icons/            Iconos de la PWA y la imagen local de respaldo
 ```
 
-## Requisitos cubiertos
-
-| Requisito | Dónde |
-|---|---|
-| Etiquetas semánticas | `header`, `nav`, `main`, `section`, `article`, `footer`, `dialog` |
-| Responsive (móvil/tablet/escritorio) | `@media` en `styles.css` |
-| Variables CSS claro/oscuro | `:root`, `prefers-color-scheme`, `[data-theme]` |
-| Google Fonts (Poppins) | `<link>` en `index.html` |
-| Datos en arrays/objetos | `GRUPOS`, `DESTACADOS`, `ICONOS` en `app.js` |
-| `console.log()` para testear | repartidos por `app.js` |
-| Comentarios explicativos en JS | en todo `app.js` |
-| `manifest.json` | incluido |
-| Nombre e iconos | `manifest.json` + `icons/` |
-| Registro del Service Worker | final de `app.js` |
-| Caché de archivos principales | `APP_SHELL` en `sw.js` |
-| Funcionamiento offline básico | estrategias del `sw.js` + `DESTACADOS` |
-| Instalable | `manifest.json` + `beforeinstallprompt` |
-| Todas las imágenes con `alt` | `tarjeta()` y `pintarDetalle()` |
-| Jerarquía de encabezados | `h1` → `h2` → `h3` |
-
 ## API usada
 
 `https://api.inaturalist.org/v1/taxa` — pública, sin clave, con CORS abierto.
