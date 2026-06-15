@@ -1,11 +1,13 @@
 /* =========================================================
-   SILVESTRE · Service Worker
+   SILVESTRE · Service Worker (v2)
    - Guarda en caché los archivos principales (app shell).
    - Permite un funcionamiento básico sin conexión.
+   - Con conexión carga SIEMPRE la última versión de los archivos
+     (así no se queda servido código antiguo de la caché).
    ========================================================= */
 
 // Al cambiar la versión se renueva la caché y se borra la antigua.
-const VERSION = 'silvestre-v1';
+const VERSION = 'silvestre-v2';
 const CACHE_SHELL = `${VERSION}-shell`;
 const CACHE_RUNTIME = `${VERSION}-runtime`;
 
@@ -53,7 +55,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // 1) Navegación (abrir la app): red primero, si falla servimos index.html.
+  // 1) Navegación (abrir la app): red primero; si falla, index.html guardado.
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).catch(() => caches.match('index.html'))
@@ -77,9 +79,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4) Archivos propios (mismo origen): caché primero.
+  // 4) Archivos propios (mismo origen): RED primero, con caché de respaldo.
+  //    Así, con conexión siempre se sirve la última versión del código.
   if (url.origin === self.location.origin) {
-    event.respondWith(cachePrimero(req));
+    event.respondWith(redPrimeroConCache(req));
     return;
   }
 });
@@ -92,7 +95,7 @@ async function redPrimeroConCache(req) {
     cache.put(req, res.clone());
     return res;
   } catch (err) {
-    const guardada = await cache.match(req);
+    const guardada = (await cache.match(req)) || (await caches.match(req));
     if (guardada) return guardada;
     throw err;
   }

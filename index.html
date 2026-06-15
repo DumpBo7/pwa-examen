@@ -28,14 +28,14 @@
     <div class="topbar__inner">
       <a class="brand" href="./" aria-label="Silvestre, inicio">
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="28" height="28"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5 -4.5 2.5 -8 7 -10" /><path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0" /></svg>
         </span>
         <h1 class="brand__name">Silvestre</h1>
       </a>
 
       <form class="search" id="formBuscar" role="search">
         <label class="sr-only" for="inputBuscar">Buscar una especie</label>
-        <span class="search__icon" aria-hidden="true"></span>
+        <span class="search__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg></span>
         <input id="inputBuscar" name="q" type="search" inputmode="search"
                placeholder="Busca una especie: zorro, encina, lechuza…" autocomplete="off">
         <button class="search__btn" type="submit">Buscar</button>
@@ -43,14 +43,14 @@
 
       <button id="btnTema" class="icon-btn" type="button"
               aria-label="Cambiar a modo oscuro" aria-pressed="false">
-        <span class="icon-btn__icon" aria-hidden="true"></span>
+        <span class="icon-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span>
       </button>
     </div>
   </header>
 
   <!-- Aviso de modo sin conexión -->
   <div id="bannerOffline" class="banner-offline" role="status" hidden>
-    <span class="banner-offline__icon" aria-hidden="true"></span>
+    <span class="banner-offline__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0" /><path d="M9.172 15.172a4 4 0 0 1 5.656 0" /><path d="M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2" /><path d="M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374" /><path d="M3 3l18 18" /></svg></span>
     <span>Sin conexión. Te mostramos contenido guardado.</span>
   </div>
 
@@ -93,7 +93,7 @@
   <!-- Ventana de detalle de una especie -->
   <dialog id="detalle" class="detalle" aria-labelledby="detalleTitulo">
     <button id="btnCerrar" class="detalle__cerrar icon-btn" type="button" aria-label="Cerrar detalle">
-      <span class="icon-btn__icon" aria-hidden="true"></span>
+      <span class="icon-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></span>
     </button>
     <div class="detalle__cuerpo" id="detalleCuerpo"><!-- contenido con JS --></div>
   </dialog>

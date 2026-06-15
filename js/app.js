@@ -218,10 +218,13 @@ async function ejecutarBusqueda(opciones, tituloTexto) {
     pintarResultados(lista);
     elEstado.textContent = lista.length ? `${lista.length} especies` : '';
   } catch (error) {
-    // Si falla (típico sin conexión), mostramos los destacados guardados.
-    console.warn('[Silvestre] Error al buscar, uso respaldo:', error.message);
+    // Si falla la carga (sin red, file://, o un error puntual de la API),
+    // mostramos los destacados guardados sin afirmar nada sobre la conexión.
+    console.warn('[Silvestre] No se pudieron cargar los datos, uso respaldo:', error.message);
     pintarResultados(DESTACADOS);
-    elEstado.textContent = 'Sin conexión: mostrando especies guardadas.';
+    elEstado.textContent = navigator.onLine
+      ? 'No se han podido cargar los datos ahora mismo. Mostrando especies guardadas.'
+      : 'Sin conexión: mostrando especies guardadas.';
   } finally {
     elResultados.setAttribute('aria-busy', 'false');
   }
