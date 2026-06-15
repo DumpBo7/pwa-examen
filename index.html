@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silvestre · Explorador de especies</title>
+  <meta name="description" content="Busca y descubre especies de fauna y flora con datos reales de iNaturalist. Aplicación instalable que funciona sin conexión.">
+
+  <!-- Color de la barra del navegador (cambia con el tema vía JS) -->
+  <meta name="theme-color" content="#2e7d52">
+
+  <!-- PWA: manifiesto e iconos -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/placeholder.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Fuente Poppins desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ENCABEZADO PRINCIPAL: marca, buscador y cambio de tema -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./" aria-label="Silvestre, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"></svg>
+        </span>
+        <h1 class="brand__name">Silvestre</h1>
+      </a>
+
+      <form class="search" id="formBuscar" role="search">
+        <label class="sr-only" for="inputBuscar">Buscar una especie</label>
+        <span class="search__icon" aria-hidden="true"></span>
+        <input id="inputBuscar" name="q" type="search" inputmode="search"
+               placeholder="Busca una especie: zorro, encina, lechuza…" autocomplete="off">
+        <button class="search__btn" type="submit">Buscar</button>
+      </form>
+
+      <button id="btnTema" class="icon-btn" type="button"
+              aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <span class="icon-btn__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Aviso de modo sin conexión -->
+  <div id="bannerOffline" class="banner-offline" role="status" hidden>
+    <span class="banner-offline__icon" aria-hidden="true"></span>
+    <span>Sin conexión. Te mostramos contenido guardado.</span>
+  </div>
+
+  <main class="contenido">
+    <!-- Intro / héroe -->
+    <section class="hero" aria-labelledby="heroTitulo">
+      <p class="hero__eyebrow">Guía de campo de bolsillo</p>
+      <h2 id="heroTitulo" class="hero__titulo">Descubre la vida que te rodea</h2>
+      <p class="hero__texto">
+        Explora miles de especies con fotografías y datos abiertos de la comunidad de iNaturalist.
+        Elige un grupo o busca por nombre.
+      </p>
+    </section>
+
+    <!-- Navegación por grupos (taxones) -->
+    <nav class="grupos" aria-label="Grupos de especies">
+      <h2 class="grupos__titulo">Explora por grupo</h2>
+      <ul class="grupos__lista" id="listaGrupos"><!-- se rellena con JS --></ul>
+    </nav>
+
+    <!-- Rejilla de resultados -->
+    <section class="resultados" aria-labelledby="tituloResultados" aria-busy="false">
+      <div class="resultados__cabecera">
+        <h2 id="tituloResultados">Destacados</h2>
+        <p class="resultados__estado" id="estado" role="status"></p>
+      </div>
+      <ul class="grid" id="grid"><!-- tarjetas generadas con JS --></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__texto">
+      Datos de
+      <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>.
+      Iconos de <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler</a>.
+      Hecho como práctica de PWA.
+    </p>
+  </footer>
+
+  <!-- Ventana de detalle de una especie -->
+  <dialog id="detalle" class="detalle" aria-labelledby="detalleTitulo">
+    <button id="btnCerrar" class="detalle__cerrar icon-btn" type="button" aria-label="Cerrar detalle">
+      <span class="icon-btn__icon" aria-hidden="true"></span>
+    </button>
+    <div class="detalle__cuerpo" id="detalleCuerpo"><!-- contenido con JS --></div>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

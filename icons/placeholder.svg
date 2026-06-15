@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Imagen no disponible">
+  <rect width="400" height="300" fill="#e3ebde"/>
+  <g transform="translate(200 150)" fill="none" stroke="#9bb38d" stroke-width="8"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-55 70c5 -45 25 -80 70 -100" transform="scale(0.9)"/>
+    <path d="M-15 50c62 0 105 -33 110 -120v-20h-40c-90 0 -120 40 -120 90c0 10 0 30 20 50h30z" transform="scale(0.9)"/>
+  </g>
+</svg>
