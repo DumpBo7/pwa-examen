@@ -3,6 +3,11 @@
 WebApp PWA que busca y muestra especies de fauna y flora con datos abiertos de
 **iNaturalist**. Funciona sin conexión y se puede instalar.
 
+## Dónde encontrarla
+
+- URL del Repositorio: https://github.com/DumpBo7/pwa-examen
+- URL de la Web desplegada: https://dumpbo7.github.io/pwa-examen/
+
 ## Cómo ejecutarla
 
 Un Service Worker **no funciona** abriendo el `index.html` con doble clic
